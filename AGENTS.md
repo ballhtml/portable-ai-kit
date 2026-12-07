@@ -43,7 +43,8 @@ When multiple AI tools/models (e.g., Antigravity, Claude Code, Codex/Cursor) col
   - **Cross-Model Reviewer:** Inspects `git diff` and test output to catch blind spots.
 - **No Concurrent Edits:** Never edit the same working directory simultaneously with another active agent. For parallel work, use separate `git worktree` directories per branch.
 - **Pointer-Only Tickets (<15 lines):** In `.ai-handoff/plan.md`, reference spec/file paths, acceptance command, and risk tier instead of copying long code or specs.
-- **Handoff Protocol:**
-  - Before starting, check `.ai-handoff/plan.md` (if present) for current status and task ownership.
+- **Handoff & Shared Memory Protocol:**
+  - Before starting Tier 1+ work, read `.ai-handoff/MEMORY.md` and `.ai-handoff/plan.md` (if present) so all agents share the same project context and past lessons.
   - When finishing a task, update `.ai-handoff/plan.md` with: files touched, exact test/check commands and pass/fail results, and remaining risks.
+  - After fixing a non-trivial bug or making an architectural decision, record a concise 1–3 line lesson in `.ai-handoff/MEMORY.md` (never store secrets; keep it under ~120 lines).
 - **Cross-Review:** When reviewing another agent's work, inspect `git diff` directly and run verification yourself—do not trust summaries alone.

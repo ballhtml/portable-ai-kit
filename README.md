@@ -18,6 +18,7 @@ portable-ai-kit/
 │       ├── verification-before-completion/SKILL.md
 │       └── multi-agent-handoff/SKILL.md
 ├── .ai-handoff/
+│   ├── MEMORY.md              # เมโมรี่กลางของโปรเจกต์ (ใช้ร่วมกันทุก AI / ทุกแชท)
 │   └── plan.md                # บอร์ดกลางสำหรับส่งต่องานระหว่าง AI หลายเจ้า
 ├── setup-links.ps1            # (ทางเลือก) สร้าง Symlink บน Windows
 ├── setup-links.sh             # (ทางเลือก) สร้าง Symlink บน macOS/Linux
@@ -35,6 +36,14 @@ portable-ai-kit/
 ### วิธีที่ 2: ใช้ Symlink (แนะนำถ้าไม่อยากแก้ไฟล์ชี้ทาง)
 - **Windows (PowerShell):** รัน `.\setup-links.ps1`
 - **macOS / Linux:** รัน `bash setup-links.sh`
+
+### วิธีที่ 3: ติดตั้งแบบ Global (ให้ทำงานอัตโนมัติทุกโปรเจกต์บนเครื่อง)
+ถ้าอยากให้กติกาและสกิลชุดนี้ทำงานอัตโนมัติทุกครั้งโดยไม่ต้องก๊อปปี้เข้าทุกโปรเจกต์ ให้นำ `AGENTS.md` และ `.agents/skills/*` ไปวางในโฟลเดอร์ Global ของแต่ละเครื่องมือ:
+- **Antigravity:** กติกาที่ `~/.gemini/GEMINI.md` · สกิลที่ `~/.gemini/config/skills/`
+- **Claude Code:** กติกาที่ `~/.claude/CLAUDE.md`
+- **Codex CLI:** กติกาที่ `~/.codex/AGENTS.md`
+
+*(ส่วน `.ai-handoff/MEMORY.md` แนะนำให้เก็บไว้ในแต่ละโปรเจกต์ เพื่อไม่ให้ความจำของต่างโปรเจกต์ปนกัน)*
 
 ---
 
