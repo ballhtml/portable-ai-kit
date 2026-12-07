@@ -62,4 +62,22 @@ portable-ai-kit/
    git worktree add ../project-task-a -b feat/task-a
    git worktree add ../project-task-b -b feat/task-b
    ```
-3. **ส่งต่องานผ่าน `.ai-handoff/plan.md`:** เมื่อตัวหนึ่งทำงานเสร็จ ให้อัปเดตไฟล์ที่แก้และผลเทสต์ไว้ใน `.ai-handoff/plan.md` เพื่อให้ตัวถัดไปอ่านต่อได้ทันทีโดยไม่หลงบริบท
+3. **ส่งต่องานผ่าน `.ai-handoff/plan.md`:** เขียน Ticket แบบสั้น (<15 บรรทัด) ชี้ไปที่ path ของไฟล์/spec และคำสั่งเทสต์แทนการก๊อปข้อความยาวๆ และแบ่งระดับการตรวจตามความเสี่ยง (**Low / Medium / High**)
+
+---
+
+## ระบบคัดกรองงาน (Complexity Gate Tier 0–3)
+
+- **Tier 0 (Direct):** แก้คำผิด, config, หรือจุดเล็กๆ -> ให้ AI ตัวหลักทำเองทันที ไม่ต้องแตก ticket
+- **Tier 1 (Single):** งานขอบเขตชัด 1 โมดูล -> 1 ticket, 1 agent, แล้ว verify
+- **Tier 2 (Parallel):** งานแยกส่วนอิสระ -> 2–3 agents (คนละ `git worktree`), แล้วตรวจรวมหลัง merge
+- **Tier 3 (Complex):** งานสถาปัตย์/ความปลอดภัย/migration -> spec -> tickets -> ทำทีละส่วนหรือขนาน -> verify -> **Cross-Model Review**
+
+---
+
+## Optional Add-on (สำหรับ macOS / Linux + Node 20+)
+
+ชุดนี้เป็น Pure Markdown จึงรันได้ 100% บน Windows, macOS, และ Linux โดยไม่ต้องลงโปรแกรมเพิ่ม แต่ถ้าใครใช้ **macOS / Linux (มี Node 20+)** และอยากได้สคริปต์ช่วยสั่งรัน CLI worker อัตโนมัติพร้อม JSON report สามารถติดตั้ง [ptsuriya/dispatch-workers-skill](https://github.com/ptsuriya/dispatch-workers-skill) เพิ่มเติมได้:
+```bash
+npx skills add ptsuriya/dispatch-workers-skill
+```
